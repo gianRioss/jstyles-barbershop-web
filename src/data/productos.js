@@ -357,35 +357,24 @@ const catalogoProductos = [
   // =========================================================
 
   {
-    id: "BAR-AFE-001",
-    nombre: "After Shave Original Black 400 ml",
-    marca: "Original Black",
-    precio: "$11.000",
-    categoria: "Barbería",
-    subcategoria: "Barba y afeitado",
-    descripcion:
-      "Loción post afeitado para completar el servicio con una sensación fresca y una terminación profesional.",
-    imagen:
-      "/images/productos/barberia/barba-afeitado/original-black-after-shave-azul-400ml.webp",
-    variantes: [
-      {
-        nombre: "Azul",
-        imagen:
-          "/images/productos/barberia/barba-afeitado/original-black-after-shave-azul-400ml.webp",
-      },
-      {
-        nombre: "Verde",
-        imagen:
-          "/images/productos/barberia/barba-afeitado/original-black-after-shave-verde-400ml.webp",
-      },
-      {
-        nombre: "Violeta",
-        imagen:
-          "/images/productos/barberia/barba-afeitado/original-black-after-shave-violeta-400ml.webp",
-      },
-    ],
-    destacado: true,
-    activo: true,
+  id: "BAR-AFE-001",
+  nombre: "After Shave Original Black 400 ml",
+  marca: "Original Black",
+  precio: "$11.000",
+  categoria: "Barbería",
+  subcategoria: "Barba y afeitado",
+  descripcion:
+    "Loción post afeitado para completar el servicio con una sensación fresca y una terminación profesional.",
+  imagen:
+    "/images/productos/barberia/barba-afeitado/original-black-after-shave-surtidos-400ml.webp",
+  variantes: [
+    "Verde",
+    "Rojo",
+    "Violeta",
+    "Azul",
+  ],
+  destacado: true,
+  activo: true,
   },
 
   {
@@ -436,12 +425,27 @@ const catalogoProductos = [
   // =========================================================
   // BARBERÍA · ACCESORIOS
   // =========================================================
+  
+  {
+  id: "BAR-ACC-015",
+  nombre: "Barber Pro Finger Brush",
+  marca: "Barber Pro",
+  precio: "$8.000",
+  categoria: "Barbería",
+  subcategoria: "Accesorios",
+  descripcion:
+    "Cepillo compacto de cerdas naturales pensado para el cuidado y la terminación de barba y cabello. Su formato facilita el agarre y el uso durante el servicio.",
+  imagen:
+    "/images/productos/barberia/accesorios/barber-pro-finger-brush.webp",
+  destacado: false,
+  activo: true,
+  },
 
   {
     id: "BAR-ACC-001",
     nombre: "Papel de Cuello Profesional",
     marca: "Neck Strips",
-    precio: "$2.500",
+    precio: "$3.000",
     categoria: "Barbería",
     subcategoria: "Accesorios",
     descripcion:
@@ -652,6 +656,54 @@ const catalogoProductos = [
   // =========================================================
   // BARBERÍA · HERRAMIENTAS
   // =========================================================
+  
+  {
+  id: "BAR-HER-004",
+  nombre: "Navaja Barber Pro",
+  marca: "Barber Pro",
+  precio: "$8.000",
+  categoria: "Barbería",
+  subcategoria: "Herramientas",
+  descripcion:
+    "Navaja profesional de barbería ideal para contornos, definición, afeitado y terminaciones precisas. Disponible en distintos diseños.",
+  imagen:
+    "/images/productos/barberia/herramientas/barber-pro-navajas-surtidas.webp",
+  variantes: [
+    "Azul",
+    "Barber Pole",
+    "Marrón",
+  ],
+  },
+
+  {
+  id: "BAR-HER-003",
+  nombre: "Tijera de Entresacar Profesional Dorada",
+  marca: "Genérica",
+  precio: "14.000",
+  categoria: "Barbería",
+  subcategoria: "Herramientas",
+  descripcion:
+    "Tijera de entresacar profesional ideal para descargar volumen, texturizar el cabello y lograr transiciones y terminaciones más suaves.",
+  imagen:
+    "/images/productos/barberia/herramientas/tijera-entresacar-profesional-dorada.webp",
+  destacado: false,
+  activo: true,
+ },
+  
+  {
+  id: "BAR-HER-002",
+  nombre: "Tijera de Corte Profesional Negra",
+  marca: "Genérica",
+  precio: "$14.000",
+  categoria: "Barbería",
+  subcategoria: "Herramientas",
+  descripcion:
+    "Tijera profesional de corte para barbería y peluquería, diseñada para realizar cortes, detalles y terminaciones con precisión.",
+  imagen:
+    "/images/productos/barberia/herramientas/tijera-corte-profesional-negra.webp",
+  destacado: false,
+  activo: true,
+ },
 
   {
     id: "BAR-HER-001",
