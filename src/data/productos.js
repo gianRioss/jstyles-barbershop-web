@@ -673,6 +673,8 @@ const catalogoProductos = [
     "Barber Pole",
     "Marrón",
   ],
+  destacado: false,
+  activo: true,
   },
 
   {
