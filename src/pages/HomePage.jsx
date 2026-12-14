@@ -18,11 +18,15 @@ import {
 } from "react-icons/fi";
 
 import { productos } from "../data/productos";
+
 import {
   whatsappNumber,
   fallbackImage,
   siteRoutes,
+  businessHours,
+  regularHoursLabel,
 } from "../data/site";
+
 import { preciosServicios } from "../data/servicios";
 
 export default function HomePage() {
@@ -345,6 +349,8 @@ export default function HomePage() {
                 </a>
               </Motion.div>
 
+              {/* UBICACIONES Y HORARIOS */}
+
               <Motion.div
                 variants={staggerItem}
                 className="mt-10 grid max-w-xl gap-4 border-t border-white/[0.07] pt-7 sm:grid-cols-2"
@@ -374,9 +380,9 @@ export default function HomePage() {
                     </p>
 
                     <p className="mt-1 text-sm leading-6 text-neutral-500">
-                      Lunes a sábado
+                      {businessHours.regular.days}
                       <br />
-                      10:30 a 20:00 hs
+                      {regularHoursLabel}
                     </p>
                   </div>
                 </div>
@@ -729,6 +735,7 @@ export default function HomePage() {
                       <span>
                         {item.subcategoria || item.categoria}
                       </span>
+
                     </div>
 
                     <div className="flex items-start justify-between gap-5">
@@ -1154,8 +1161,10 @@ export default function HomePage() {
               Laprida 4177 · Cochabamba 796
             </p>
 
+            {/* HORARIOS CENTRALIZADOS */}
+
             <p className="mt-2">
-              Lunes a sábado · 10:30 a 20:00 hs
+              {businessHours.regular.days} · {regularHoursLabel}
             </p>
 
           </div>

@@ -28,6 +28,8 @@ import {
   bookingUrl,
   siteRoutes,
   locations,
+  businessHours,
+  regularHoursLabel,
 } from "../data/site";
 
 import { preciosServicios } from "../data/servicios";
@@ -51,7 +53,7 @@ export default function HubPage() {
   }, []);
 
   const whatsappMessage = encodeURIComponent(
-    "Hola JStyles, llegué desde JStyles Hub y quería hacer una consulta."
+    "Hola JStyles, llegué desde JStyles Hub y quería hacer una consulta.",
   );
 
   return (
@@ -147,6 +149,8 @@ export default function HubPage() {
           className="space-y-3"
         >
 
+          {/* RESERVAS */}
+
           <HubLink
             title="Reservá tu turno"
             description="Agendá tu próxima visita"
@@ -154,6 +158,8 @@ export default function HubPage() {
             href={bookingUrl}
             variant="primary"
           />
+
+          {/* CATÁLOGO */}
 
           <HubLink
             title="Catálogo de productos"
@@ -175,7 +181,7 @@ export default function HubPage() {
                 <FiScissors aria-hidden="true" />
               </span>
 
-              <div className="min-w-0 flex-1">
+              <span className="min-w-0 flex-1">
 
                 <span className="block text-[15px] font-bold">
                   Servicios y precios
@@ -185,7 +191,7 @@ export default function HubPage() {
                   Conocé nuestros servicios
                 </span>
 
-              </div>
+              </span>
 
               <FiChevronDown
                 aria-hidden="true"
@@ -208,6 +214,7 @@ export default function HubPage() {
                   <span className="shrink-0 text-sm font-bold text-[#D4AF65]">
                     {item.precio}
                   </span>
+
                 </div>
               ))}
 
@@ -218,12 +225,10 @@ export default function HubPage() {
                 className="mt-5 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#D4AF65] px-4 py-3 text-sm font-bold text-black transition hover:bg-[#E9C77C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
               >
                 Reservar mi turno
-
                 <FiArrowUpRight aria-hidden="true" />
               </a>
 
             </div>
-
           </details>
 
         </section>
@@ -336,7 +341,6 @@ export default function HubPage() {
             ))}
 
           </div>
-
         </section>
 
         {/* ===================================================== */}
@@ -378,7 +382,7 @@ export default function HubPage() {
                 href={
                   location.mapsUrl ||
                   `${whatsappUrl}?text=${encodeURIComponent(
-                    `Hola JStyles, ¿me pasan la ubicación de ${location.address}?`
+                    `Hola JStyles, ¿me pasan la ubicación de ${location.address}?`,
                   )}`
                 }
                 target="_blank"
@@ -438,11 +442,10 @@ export default function HubPage() {
             ))}
 
           </div>
-
         </section>
 
         {/* ===================================================== */}
-        {/* HORARIOS */}
+        {/* HORARIOS DE ATENCIÓN */}
         {/* ===================================================== */}
 
         <section
@@ -462,17 +465,58 @@ export default function HubPage() {
             Horarios de atención
           </h2>
 
+          {/* HORARIOS HABITUALES */}
+
           <p className="mt-2 text-sm text-neutral-400">
-            Lunes a sábado
+            {businessHours.regular.days}
           </p>
 
           <p className="mt-1 text-lg font-bold text-[#D4AF65]">
-            10:30 a 20:00 hs
+            {regularHoursLabel}
           </p>
 
-          <p className="mt-3 text-xs leading-5 text-neutral-400">
-            Consultanos por horarios especiales, domingos y feriados.
-          </p>
+          {/* DOMINGOS Y FERIADOS */}
+
+          <div className="mt-4 space-y-2 border-t border-white/10 pt-4">
+
+            <p className="text-xs text-neutral-400">
+              {businessHours.sunday.days}:{" "}
+              {businessHours.sunday.message}
+            </p>
+
+            <p className="text-xs text-neutral-400">
+              Feriados: {businessHours.holidays.message}
+            </p>
+
+          </div>
+
+          {/* CONSULTAR HORARIOS POR WHATSAPP */}
+
+          <a
+            href={`${whatsappUrl}?text=${encodeURIComponent(
+              "Hola JStyles, quería consultar por los horarios de atención.",
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              mt-4 inline-flex min-h-11
+              items-center justify-center gap-2
+              rounded-xl border border-amber-400/20
+              bg-amber-400/5 px-4 py-3
+              text-xs font-semibold text-[#D4AF65]
+              transition
+              hover:border-amber-400/50
+              hover:bg-amber-400/10
+              focus-visible:outline-2
+              focus-visible:outline-offset-4
+              focus-visible:outline-amber-400
+            "
+          >
+
+            <FaWhatsapp aria-hidden="true" />
+            Consultar horarios
+
+          </a>
 
         </section>
 
