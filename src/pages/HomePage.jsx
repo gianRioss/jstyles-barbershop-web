@@ -1,5 +1,5 @@
-import { Link } from "react-router";
 
+import { Link } from "react-router";
 import { motion as Motion, useReducedMotion } from "motion/react";
 
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
@@ -14,10 +14,19 @@ import {
   FiScissors,
   FiPackage,
   FiCheckCircle,
+  FiGrid,
 } from "react-icons/fi";
 
 import { productos } from "../data/productos";
-import { whatsappNumber, fallbackImage } from "../data/site";
+
+import {
+  whatsappNumber,
+  fallbackImage,
+  siteRoutes,
+  businessHours,
+  regularHoursLabel,
+} from "../data/site";
+
 import { preciosServicios } from "../data/servicios";
 
 export default function HomePage() {
@@ -32,7 +41,6 @@ export default function HomePage() {
       opacity: 0,
       y: reducirMovimiento ? 0 : 28,
     },
-
     visible: {
       opacity: 1,
       y: 0,
@@ -48,7 +56,6 @@ export default function HomePage() {
       opacity: 0,
       x: reducirMovimiento ? 0 : -30,
     },
-
     visible: {
       opacity: 1,
       x: 0,
@@ -65,24 +72,21 @@ export default function HomePage() {
       x: reducirMovimiento ? 0 : 35,
       y: reducirMovimiento ? 0 : 24,
       scale: reducirMovimiento ? 1 : 0.96,
-   },
-
+    },
     visible: {
-       opacity: 1,
-       x: 0,
-       y: 0,
-       scale: 1,
-
+      opacity: 1,
+      x: 0,
+      y: 0,
+      scale: 1,
       transition: {
         duration: reducirMovimiento ? 0 : 0.9,
         ease: [0.22, 1, 0.36, 1],
-     },
+      },
     },
   };
 
   const staggerContainer = {
     hidden: {},
-
     visible: {
       transition: {
         staggerChildren: reducirMovimiento ? 0 : 0.1,
@@ -95,7 +99,6 @@ export default function HomePage() {
       opacity: 0,
       y: reducirMovimiento ? 0 : 22,
     },
-
     visible: {
       opacity: 1,
       y: 0,
@@ -113,6 +116,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#070707] text-white">
+
       {/* ===================================================== */}
       {/* HEADER */}
       {/* ===================================================== */}
@@ -121,24 +125,24 @@ export default function HomePage() {
         initial={
           reducirMovimiento
             ? false
-            : {
-                opacity: 0,
-                y: -12,
-              }
+            : { opacity: 0, y: -12 }
         }
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{
           duration: 0.55,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="sticky top-0 z-50 border-b border-white/6 bg-[#070707]/90 backdrop-blur-xl"
       >
-        <div className="mx-auto flex max-w-360 items-center justify-between px-5 py-4 md:px-8 lg:px-12">
-          <Link to="/" className="flex items-center gap-4">
-            <div className="flex h-14 w-24 items-center justify-center overflow-hidden">
+        <div className="mx-auto flex max-w-360 items-center justify-between gap-2 px-3 py-4 sm:px-5 md:px-8 lg:px-12">
+
+          {/* LOGO */}
+
+          <Link
+            to={siteRoutes.home}
+            className="flex min-w-0 items-center gap-2 sm:gap-4"
+          >
+            <div className="flex h-14 w-20 shrink-0 items-center justify-center overflow-hidden sm:w-24">
               <img
                 src="/images/logo.png"
                 alt="JStyles Barbershop"
@@ -157,7 +161,10 @@ export default function HomePage() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-neutral-400 lg:flex">
+          {/* NAVEGACIÓN ESCRITORIO */}
+
+          <nav className="hidden items-center gap-5 text-sm font-medium text-neutral-400 xl:flex">
+
             <a
               href="#servicios"
               className="relative transition hover:text-white"
@@ -173,7 +180,7 @@ export default function HomePage() {
             </a>
 
             <Link
-              to="/catalogo"
+              to={siteRoutes.catalog}
               className="relative transition hover:text-white"
             >
               Catálogo
@@ -192,32 +199,79 @@ export default function HomePage() {
             >
               Contacto
             </a>
+
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* BOTONES DEL HEADER */}
+
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+
+            {/* CATÁLOGO MOBILE */}
+
             <Link
-              to="/catalogo"
-              className="rounded-full border border-white/10 px-4 py-2.5 text-sm font-semibold text-neutral-300 transition duration-300 hover:border-white/25 hover:bg-white/5 hover:text-white lg:hidden"
+              to={siteRoutes.catalog}
+              className="rounded-full border border-white/10 px-3 py-2.5 text-xs font-semibold text-neutral-300 transition duration-300 hover:border-white/25 hover:bg-white/5 hover:text-white sm:px-4 sm:text-sm xl:hidden"
             >
               Catálogo
             </Link>
+
+            {/* JSTYLES HUB */}
+
+            <Link
+              to={siteRoutes.hub}
+              aria-label="Acceder a JStyles Hub"
+              className="
+                inline-flex items-center justify-center gap-2
+                rounded-full border border-[#D4AF65]/30
+                bg-[#D4AF65] px-3 py-2.5
+                text-xs font-bold text-black
+                transition duration-300
+                hover:bg-[#E9C77C]
+                active:scale-95
+                focus-visible:outline-2
+                focus-visible:outline-offset-4
+                focus-visible:outline-amber-400
+                sm:px-4 sm:text-sm
+              "
+            >
+              <FiGrid aria-hidden="true" />
+
+              <span className="hidden sm:inline">
+                JStyles Hub
+              </span>
+
+              <span className="sm:hidden">
+                Hub
+              </span>
+            </Link>
+
+            {/* WHATSAPP */}
 
             <a
               href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
                 "Hola, quiero consultar por productos, servicios y envíos de JStyles."
               )}`}
               target="_blank"
-              rel="noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-amber-300 sm:flex"
+              rel="noopener noreferrer"
+              className="
+                hidden items-center gap-2
+                rounded-full border border-white/10
+                px-5 py-2.5 text-sm font-bold
+                text-neutral-300 transition duration-300
+                hover:border-green-400/40
+                hover:text-green-400 2xl:flex
+              "
             >
-              <FaWhatsapp />
+              <FaWhatsapp aria-hidden="true" />
               WhatsApp
             </a>
+
           </div>
         </div>
       </Motion.header>
 
       <main>
+
         {/* ===================================================== */}
         {/* HERO */}
         {/* ===================================================== */}
@@ -231,6 +285,7 @@ export default function HomePage() {
           <div className="absolute -right-48 bottom-0 h-137.5 w-137.5 rounded-full bg-white/2.5 blur-3xl" />
 
           <div className="relative mx-auto grid min-h-180 max-w-360 items-center gap-12 px-5 py-16 md:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:px-12 lg:py-20">
+
             {/* TEXTO */}
 
             <Motion.div
@@ -274,11 +329,10 @@ export default function HomePage() {
                 className="mt-9 flex flex-wrap gap-3"
               >
                 <Link
-                  to="/catalogo"
+                  to={siteRoutes.catalog}
                   className="group inline-flex items-center gap-3 rounded-full bg-amber-400 px-6 py-3.5 text-sm font-bold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-amber-300"
                 >
                   Explorar catálogo
-
                   <FiArrowRight className="transition duration-300 group-hover:translate-x-1" />
                 </Link>
 
@@ -294,6 +348,8 @@ export default function HomePage() {
                   Hablar con nosotros
                 </a>
               </Motion.div>
+
+              {/* UBICACIONES Y HORARIOS */}
 
               <Motion.div
                 variants={staggerItem}
@@ -324,9 +380,9 @@ export default function HomePage() {
                     </p>
 
                     <p className="mt-1 text-sm leading-6 text-neutral-500">
-                      Lunes a sábado
+                      {businessHours.regular.days}
                       <br />
-                      10:30 a 20:00 hs
+                      {regularHoursLabel}
                     </p>
                   </div>
                 </div>
@@ -345,10 +401,10 @@ export default function HomePage() {
               variants={revealRight}
               className="relative"
             >
-
               <div className="absolute -inset-4 rounded-[40px] bg-amber-400/3 blur-2xl" />
 
               <div className="group relative overflow-hidden rounded-4xl border border-white/8 bg-[#101010]">
+
                 <img
                   src="/images/hero.jpg"
                   alt="JStyles Barber"
@@ -362,6 +418,7 @@ export default function HomePage() {
 
                 <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
                   <div className="flex items-end justify-between gap-4">
+
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-amber-400">
                         JStyles Barber
@@ -375,6 +432,7 @@ export default function HomePage() {
                     <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/30 backdrop-blur-md transition duration-300 group-hover:translate-x-1 group-hover:border-amber-400/40 sm:flex">
                       <FiArrowRight />
                     </div>
+
                   </div>
                 </div>
               </div>
@@ -463,6 +521,7 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-360 px-5 py-20 md:px-8 md:py-24 lg:px-12">
             <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+
               <Motion.div
                 initial="hidden"
                 whileInView="visible"
@@ -498,7 +557,6 @@ export default function HomePage() {
                   className="group mt-8 inline-flex items-center gap-3 text-sm font-bold text-amber-400 transition hover:text-amber-300"
                 >
                   Consultar por WhatsApp
-
                   <FiArrowRight className="transition duration-300 group-hover:translate-x-1" />
                 </a>
               </Motion.div>
@@ -517,6 +575,7 @@ export default function HomePage() {
                     className="group flex items-center justify-between gap-6 border-b border-white/8 py-5 transition duration-300 hover:border-amber-400/20 md:py-6"
                   >
                     <div className="flex items-center gap-5">
+
                       <span className="hidden w-7 text-xs font-medium text-neutral-700 transition group-hover:text-amber-400 sm:block">
                         {String(index + 1).padStart(2, "0")}
                       </span>
@@ -524,20 +583,23 @@ export default function HomePage() {
                       <span className="text-lg font-semibold transition group-hover:translate-x-1 group-hover:text-amber-300 md:text-xl">
                         {item.servicio}
                       </span>
+
                     </div>
 
                     <span className="shrink-0 text-lg font-black text-white md:text-xl">
                       {item.precio}
                     </span>
+
                   </Motion.div>
                 ))}
               </Motion.div>
+
             </div>
           </div>
         </section>
 
         {/* ===================================================== */}
-        {/* DESTACADOS */}
+        {/* PRODUCTOS DESTACADOS */}
         {/* ===================================================== */}
 
         <section
@@ -571,62 +633,59 @@ export default function HomePage() {
             </div>
 
             <Link
-              to="/catalogo"
+              to={siteRoutes.catalog}
               className="group inline-flex w-fit items-center gap-3 text-sm font-bold text-white transition hover:text-amber-400"
             >
               Ver catálogo completo
-
               <FiArrowRight className="transition duration-300 group-hover:translate-x-1" />
             </Link>
           </Motion.div>
 
           {destacados.length > 0 ? (
-            
+
             <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-            
+
               {destacados.map((item) => (
-               <Motion.article
+                <Motion.article
                   key={item.id}
                   initial={
                     reducirMovimiento
-                    ? false
-                    : {
-                        opacity: 0,
-                        y: 32,
-                        scale: 0.97,
-                    }
-                 }
-                 whileInView={{
-                   opacity: 1,
-                   y: 0,
-                   scale: 1,
-                 }}
-                 viewport={{
-                  once: true,
-                  amount: 0.2,
-                 }}
-                 whileHover={
-                   reducirMovimiento
-                     ? undefined
-                     : {
-                         y: -6,
-                   }
-                 }
-                 whileTap={
-                   reducirMovimiento
-                     ? undefined
-                     : {
-                        scale: 0.98,
-                       }
-                 }
-                 transition={{
-                   duration: reducirMovimiento ? 0 : 0.55,
-                   ease: [0.22, 1, 0.36, 1],
-                 }}
-                 className="group"
+                      ? false
+                      : {
+                          opacity: 0,
+                          y: 32,
+                          scale: 0.97,
+                        }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                  }}
+                  viewport={{
+                    once: true,
+                    amount: 0.2,
+                  }}
+                  whileHover={
+                    reducirMovimiento
+                      ? undefined
+                      : { y: -6 }
+                  }
+                  whileTap={
+                    reducirMovimiento
+                      ? undefined
+                      : { scale: 0.98 }
+                  }
+                  transition={{
+                    duration: reducirMovimiento ? 0 : 0.55,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group"
                 >
                   <div className="relative overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d0d0d] transition duration-500 group-hover:border-amber-400/20">
+
                     <div className="relative flex aspect-[4/4.4] items-center justify-center overflow-hidden">
+
                       <img
                         src={item.imagen || fallbackImage}
                         alt={item.nombre}
@@ -645,6 +704,7 @@ export default function HomePage() {
                       </span>
 
                       <div className="absolute bottom-4 left-4 right-4 hidden translate-y-4 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 md:block">
+
                         <a
                           href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
                             `Hola, quiero consultar por ${item.nombre}. ¿Tenés stock? ¿Hacen envíos?`
@@ -656,27 +716,30 @@ export default function HomePage() {
                           Consultar producto
                           <FiArrowRight />
                         </a>
+
                       </div>
                     </div>
                   </div>
 
                   <div className="px-1 pt-5">
+
                     <div className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
+
                       {item.marca && (
                         <>
                           <span>{item.marca}</span>
-                          <span className="text-neutral-700">
-                            /
-                          </span>
+                          <span className="text-neutral-700">/</span>
                         </>
                       )}
 
                       <span>
                         {item.subcategoria || item.categoria}
                       </span>
+
                     </div>
 
                     <div className="flex items-start justify-between gap-5">
+
                       <h3 className="max-w-[75%] text-xl font-bold leading-snug tracking-tight transition group-hover:text-amber-300">
                         {item.nombre}
                       </h3>
@@ -684,6 +747,7 @@ export default function HomePage() {
                       <span className="shrink-0 text-lg font-black">
                         {item.precio}
                       </span>
+
                     </div>
 
                     <p className="mt-3 h-12 overflow-hidden text-sm leading-6 text-neutral-500">
@@ -701,14 +765,19 @@ export default function HomePage() {
                       Consultar
                       <FiArrowRight />
                     </a>
+
                   </div>
                 </Motion.article>
               ))}
+
             </div>
+
           ) : (
+
             <div className="rounded-[28px] border border-white/[0.07] bg-white/2.5 px-6 py-16 text-center text-neutral-500">
               Próximamente nuevos productos destacados.
             </div>
+
           )}
 
           <Motion.div
@@ -719,14 +788,14 @@ export default function HomePage() {
             className="mt-14 flex justify-center"
           >
             <Link
-              to="/catalogo"
+              to={siteRoutes.catalog}
               className="group inline-flex items-center gap-3 rounded-full border border-white/10 px-6 py-3.5 text-sm font-bold transition duration-300 hover:-translate-y-0.5 hover:border-amber-400/50 hover:text-amber-400"
             >
               Explorar todos los productos
-
               <FiArrowRight className="transition duration-300 group-hover:translate-x-1" />
             </Link>
           </Motion.div>
+
         </section>
 
         {/* ===================================================== */}
@@ -738,6 +807,7 @@ export default function HomePage() {
           className="border-y border-white/6 bg-[#0a0a0a]"
         >
           <div className="mx-auto grid max-w-360 gap-14 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-2 lg:items-center lg:px-12">
+
             <Motion.div
               initial="hidden"
               whileInView="visible"
@@ -745,11 +815,13 @@ export default function HomePage() {
               variants={revealLeft}
             >
               <div className="flex items-center gap-4">
+
                 <span className="h-px w-8 bg-amber-400" />
 
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-400">
                   Envíos
                 </p>
+
               </div>
 
               <h2 className="mt-6 max-w-xl text-4xl font-black tracking-[-0.035em] md:text-5xl">
@@ -776,6 +848,7 @@ export default function HomePage() {
                 <FaWhatsapp className="text-lg" />
                 Consultar envío
               </a>
+
             </Motion.div>
 
             <Motion.div
@@ -823,9 +896,11 @@ export default function HomePage() {
                       {paso.texto}
                     </p>
                   </div>
+
                 </Motion.div>
               ))}
             </Motion.div>
+
           </div>
         </section>
 
@@ -834,6 +909,7 @@ export default function HomePage() {
         {/* ===================================================== */}
 
         <section className="mx-auto max-w-360 px-5 py-20 md:px-8 md:py-24 lg:px-12">
+
           <Motion.div
             initial="hidden"
             whileInView="visible"
@@ -844,7 +920,9 @@ export default function HomePage() {
             <div className="absolute -right-20 -top-28 h-80 w-80 rounded-full bg-amber-400/[0.07] blur-3xl transition duration-700 group-hover:bg-amber-400/10" />
 
             <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+
               <div className="max-w-3xl">
+
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-400">
                   JStyles Barber
                 </p>
@@ -878,6 +956,7 @@ export default function HomePage() {
                       {beneficio}
                     </Motion.div>
                   ))}
+
                 </Motion.div>
               </div>
 
@@ -890,9 +969,9 @@ export default function HomePage() {
                 className="group/cta inline-flex w-fit items-center gap-3 rounded-full bg-amber-400 px-6 py-3.5 text-sm font-bold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-amber-300"
               >
                 Contactar JStyles
-
                 <FiArrowRight className="transition duration-300 group-hover/cta:translate-x-1" />
               </a>
+
             </div>
           </Motion.div>
         </section>
@@ -906,7 +985,9 @@ export default function HomePage() {
           className="border-t border-white/6"
         >
           <div className="mx-auto max-w-360 px-5 py-20 md:px-8 md:py-24 lg:px-12">
+
             <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+
               <Motion.div
                 initial="hidden"
                 whileInView="visible"
@@ -932,6 +1013,7 @@ export default function HomePage() {
                   Consultas, productos, novedades, trabajos y contenido
                   de JStyles en nuestros canales oficiales.
                 </p>
+
               </Motion.div>
 
               <Motion.div
@@ -941,6 +1023,9 @@ export default function HomePage() {
                 variants={staggerContainer}
                 className="border-t border-white/8"
               >
+
+                {/* WHATSAPP */}
+
                 <Motion.a
                   variants={staggerItem}
                   href={`https://wa.me/${whatsappNumber}`}
@@ -949,6 +1034,7 @@ export default function HomePage() {
                   className="group flex items-center justify-between border-b border-white/8 py-6"
                 >
                   <div className="flex items-center gap-4">
+
                     <FaWhatsapp className="text-2xl text-green-400" />
 
                     <div>
@@ -960,10 +1046,14 @@ export default function HomePage() {
                         Productos, turnos y consultas
                       </p>
                     </div>
+
                   </div>
 
                   <FiArrowRight className="text-neutral-600 transition duration-300 group-hover:translate-x-1 group-hover:text-white" />
+
                 </Motion.a>
+
+                {/* INSTAGRAM */}
 
                 <Motion.a
                   variants={staggerItem}
@@ -973,6 +1063,7 @@ export default function HomePage() {
                   className="group flex items-center justify-between border-b border-white/8 py-6"
                 >
                   <div className="flex items-center gap-4">
+
                     <FaInstagram className="text-2xl" />
 
                     <div>
@@ -984,10 +1075,14 @@ export default function HomePage() {
                         Trabajos, productos y novedades
                       </p>
                     </div>
+
                   </div>
 
                   <FiArrowRight className="text-neutral-600 transition duration-300 group-hover:translate-x-1 group-hover:text-white" />
+
                 </Motion.a>
+
+                {/* TIKTOK */}
 
                 <Motion.a
                   variants={staggerItem}
@@ -997,6 +1092,7 @@ export default function HomePage() {
                   className="group flex items-center justify-between border-b border-white/8 py-6"
                 >
                   <div className="flex items-center gap-4">
+
                     <FaTiktok className="text-2xl" />
 
                     <div>
@@ -1008,14 +1104,19 @@ export default function HomePage() {
                         Contenido y tendencias JStyles
                       </p>
                     </div>
+
                   </div>
 
                   <FiArrowRight className="text-neutral-600 transition duration-300 group-hover:translate-x-1 group-hover:text-white" />
+
                 </Motion.a>
+
               </Motion.div>
+
             </div>
           </div>
         </section>
+
       </main>
 
       {/* ===================================================== */}
@@ -1023,9 +1124,12 @@ export default function HomePage() {
       {/* ===================================================== */}
 
       <footer className="border-t border-white/6 bg-black">
+
         <div className="mx-auto flex max-w-360 flex-col gap-8 px-5 py-10 md:flex-row md:items-end md:justify-between md:px-8 lg:px-12">
+
           <div>
             <div className="flex items-center gap-4">
+
               <div className="flex h-12 w-20 items-center justify-center overflow-hidden">
                 <img
                   src="/images/logo.png"
@@ -1043,6 +1147,7 @@ export default function HomePage() {
                   Barber · Shop
                 </p>
               </div>
+
             </div>
 
             <p className="mt-5 max-w-sm text-sm leading-6 text-neutral-600">
@@ -1051,13 +1156,17 @@ export default function HomePage() {
           </div>
 
           <div className="text-sm text-neutral-600 md:text-right">
+
             <p>
               Laprida 4177 · Cochabamba 796
             </p>
 
+            {/* HORARIOS CENTRALIZADOS */}
+
             <p className="mt-2">
-              Lunes a sábado · 10:30 a 20:00 hs
+              {businessHours.regular.days} · {regularHoursLabel}
             </p>
+
           </div>
         </div>
       </footer>
@@ -1100,9 +1209,7 @@ export default function HomePage() {
         whileTap={
           reducirMovimiento
             ? undefined
-            : {
-                scale: 0.96,
-              }
+            : { scale: 0.96 }
         }
         className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-xl text-white shadow-2xl md:h-auto md:w-auto md:gap-2 md:px-5 md:py-3 md:text-base md:font-bold"
       >
@@ -1112,6 +1219,7 @@ export default function HomePage() {
           WhatsApp
         </span>
       </Motion.a>
+
     </div>
   );
 }
