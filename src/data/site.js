@@ -67,7 +67,7 @@ export const locations = [
     id: "cochabamba",
     name: "Sucursal Cochabamba",
     address: "Cochabamba 796",
-    city: "",
+    city: "Villa Martelli",
     mapsUrl: null,
   },
 ];
